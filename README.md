@@ -1,56 +1,90 @@
-# Welcome to your Expo app 👋
+# Antifaz — mobile app
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Mobile app for **Antifaz**, a chat and meet-people app where nobody sees who you are until you want them to. Built with Expo / React Native and TypeScript. 18+ only. The UI is in Spanish.
 
-## Get started
+Backend: [antifaz-be](https://github.com/mirkocuchan/antifaz-be) · Website: https://antifaz.app
 
-1. Install dependencies
+## Concept
 
-   ```bash
-   npm install
-   ```
+When someone starts a chat with you, they show up as an anonymous user. Each person decides **what** to reveal about themselves (city, bio, photos, hobbies…) and **when**, one field at a time or all at once. Nothing is revealed automatically.
 
-2. Start the app
+## Features
 
-   ```bash
-   npx expo start
-   ```
+- Sign-up and login with email and password; 18+ age gate and acceptance of terms.
+- Real-time 1:1 chat: live messages, typing indicator and optional read receipts.
+- Discover other people, with name search and a shuffle button.
+- Profile with photos, bio and location; stories that disappear after 24 hours.
+- Field-by-field profile reveal inside each chat, plus private nicknames and notes.
+- Blocking and reporting.
+- Privacy settings (read receipts, global discovery) and in-app account deletion.
+- Push notifications.
 
-In the output, you'll find options to open the app in a
+## Stack
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- [Expo](https://expo.dev) (SDK 58) + React Native, TypeScript
+- [expo-router](https://docs.expo.dev/router/introduction/) (file-based routing, typed routes)
+- React Compiler enabled
+- EAS Build for Android (`.apk` for internal testing, `.aab` for Google Play)
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Project structure
 
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+.
+├── src/
+│   ├── app/            # screens (expo-router): auth, tabs (stories, chats, discover, profile), settings
+│   ├── components/     # shared UI components
+│   └── constants/      # theme (colors), API base URL, legal texts
+├── scripts/
+│   └── build-site.ts   # generates the static legal pages served at antifaz.app
+├── assets/             # icon, adaptive icon, splash
+├── app.json            # Expo config
+└── eas.json            # EAS build profiles
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+The theme is a dark palette called "Medianoche dorada" (midnight and gold), defined in `src/constants/theme.ts`.
 
-### Other setup steps
+## Getting started
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```bash
+npm install
+npx expo start
+```
 
-## Learn more
+Open the app with **Expo Go** on your phone and scan the QR code.
 
-To learn more about developing your project with Expo, look at the following resources:
+By default, in development the app talks to a backend running on your machine (`http://<your-ip>:8080`). To point it at the production API instead:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+EXPO_PUBLIC_API_URL=https://api.antifaz.app npx expo start -c
+```
 
-## Join the community
+The API base URL logic lives in `src/constants/api.ts`: `EXPO_PUBLIC_API_URL` if set, your local machine in development, and `https://api.antifaz.app` in production builds.
 
-Join our community of developers creating universal apps.
+## Building
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+# Installable APK for internal testing
+npx eas-cli build --platform android --profile preview
+
+# App bundle (.aab) for Google Play
+npx eas-cli build --platform android --profile production
+```
+
+The installed app embeds its JavaScript bundle, so any code change needs a new build. Use Expo Go to iterate quickly.
+
+## Legal pages
+
+`scripts/build-site.ts` renders the privacy policy, terms, community rules and account-deletion pages from the texts in `src/constants/`. The generated HTML is served as a static site at https://antifaz.app (from the backend repo's `prod/site`).
+
+```bash
+npx tsx scripts/build-site.ts
+```
+
+## Status
+
+Preparing its Google Play launch (closed testing).
+
+## Known limitations
+
+- Push notifications on Android require Firebase (FCM) credentials, which are not configured yet.
+- Push does not work inside Expo Go on Android; test it with a real build.
