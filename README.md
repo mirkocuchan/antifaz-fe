@@ -18,6 +18,9 @@ When someone starts a chat with you, they show up as an anonymous user. Each per
 - Blocking and reporting.
 - Privacy settings (read receipts, global discovery) and in-app account deletion.
 - Push notifications.
+- Password recovery and change
+- Blocked users list
+- Edit profile
 
 ## Stack
 
@@ -31,9 +34,11 @@ When someone starts a chat with you, they show up as an anonymous user. Each per
 ```
 .
 ├── src/
-│   ├── app/            # screens (expo-router): auth, tabs (stories, chats, discover, profile), settings
+│   ├── app/            # screens (expo-router): auth, tabs, chats, users, settings
 │   ├── components/     # shared UI components
-│   └── constants/      # theme (colors), API base URL, legal texts
+│   ├── constants/      # theme, API base URL, legal texts
+│   ├── hooks/          # custom React hooks
+│   └── utils/          # helpers
 ├── scripts/
 │   └── build-site.ts   # generates the static legal pages served at antifaz.app
 ├── assets/             # icon, adaptive icon, splash
