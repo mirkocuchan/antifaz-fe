@@ -228,3 +228,62 @@ export const privacySections: Section[] = [
     ],
   },
 ];
+
+export const childSafetySections: Section[] = [
+  {
+    blocks: [
+      `${appName} tiene tolerancia cero con el abuso y la explotación sexual infantil (CSAE, por sus siglas en inglés). Estos son los estándares que aplicamos. Vigencia desde ${effectiveDate}.`,
+    ],
+  },
+  {
+    heading: "1. Solo para mayores de 18",
+    blocks: [
+      [
+        "La App es solo para personas mayores de 18 años y pedimos la fecha de nacimiento al registrarse.",
+        "No se permiten menores de edad como usuarios ni en fotos o historias.",
+        "Si detectamos la cuenta de un menor, la suspendemos o la eliminamos.",
+      ],
+    ],
+  },
+  {
+    heading: "2. Contenido y conductas prohibidas",
+    blocks: [
+      "Está prohibido todo contenido que sexualice a menores, compartir o pedir material de abuso sexual infantil, y cualquier intento de un adulto de contactar a un menor con fines sexuales.",
+    ],
+  },
+  {
+    heading: "3. Cómo reportar",
+    blocks: [
+      [
+        "Dentro de un chat: menú de tres puntos, Reportar (elegí contenido inapropiado u otro y describí el problema).",
+        `Por email a ${email}, con el asunto "Seguridad infantil".`,
+      ],
+    ],
+  },
+  {
+    heading: "4. Qué hacemos con un reporte",
+    blocks: [
+      [
+        "Revisamos con prioridad los reportes de seguridad infantil.",
+        "Retiramos el contenido y suspendemos o eliminamos la cuenta involucrada.",
+        "Conservamos los datos necesarios como evidencia e informamos a las autoridades competentes.",
+        `Los reportes y las decisiones de moderación se conservan ${LEGAL.reportMonths} meses.`,
+      ],
+    ],
+  },
+  {
+    heading: "5. Contacto",
+    blocks: [`Responsable de seguridad infantil: ${holder}. Escribinos a ${email}.`],
+  },
+  {
+    heading: "Child safety standards (English summary)",
+    blocks: [
+      [
+        `${appName} is for adults (18+) only and has zero tolerance for child sexual abuse and exploitation (CSAE).`,
+        "Users can report concerns in the app (chat menu, Report) or by email.",
+        "We remove the content, ban the accounts involved and report to the competent authorities.",
+        `Contact: ${email}`,
+      ],
+    ],
+  },
+];

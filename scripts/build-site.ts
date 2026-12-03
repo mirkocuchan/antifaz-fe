@@ -4,7 +4,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { LEGAL } from "../src/constants/legal";
-import { privacySections, rulesSections, termsSections, type Block, type Section } from "../src/constants/legal-texts";
+import { childSafetySections, privacySections, rulesSections, termsSections, type Block, type Section } from "../src/constants/legal-texts";
 
 const outDir = process.argv[2];
 if (!outDir) throw new Error("Falta la carpeta de salida");
@@ -67,7 +67,7 @@ function page(title: string, description: string, body: string): string {
 ${body}
 </main>
 <footer>
-<a href="/">Inicio</a><a href="/privacidad">Privacidad</a><a href="/terminos">Términos</a><a href="/reglas">Reglas</a><a href="/eliminar-cuenta">Eliminar cuenta</a>
+<a href="/">Inicio</a><a href="/privacidad">Privacidad</a><a href="/terminos">Términos</a><a href="/reglas">Reglas</a><a href="/eliminar-cuenta">Eliminar cuenta</a><a href="/seguridad-infantil">Seguridad infantil</a>
 <p>${LEGAL.appName} · <a href="mailto:${LEGAL.email}">${LEGAL.email}</a></p>
 </footer>
 </body>
@@ -113,6 +113,7 @@ const pages: [string, string, string, Section[]][] = [
   ["privacidad.html", "Política de privacidad", "Cómo tratamos tus datos personales", privacySections],
   ["terminos.html", "Términos y condiciones", "Condiciones de uso de la app", termsSections],
   ["reglas.html", "Reglas de la comunidad", "Qué está permitido y qué no", rulesSections],
+  ["seguridad-infantil.html", "Estándares de seguridad infantil", "Nuestros estándares contra el abuso y la explotación sexual infantil", childSafetySections],
   ["eliminar-cuenta.html", "Eliminar tu cuenta", "Cómo eliminar tu cuenta y tus datos", deleteSections],
 ];
 
